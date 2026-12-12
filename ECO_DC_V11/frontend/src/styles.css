@@ -1,0 +1,289 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* ECO-DC semantic colours */
+  --color-live: var(--live);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-surface: var(--surface);
+  --color-surface-hi: var(--surface-hi);
+  --color-well: var(--well);
+}
+
+/* Light theme: the calm, spacious reference. */
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.955 0.004 275);
+  --foreground: oklch(0.2 0.02 275);
+  --card: oklch(0.995 0.002 275);
+  --card-foreground: oklch(0.2 0.02 275);
+  --surface: oklch(0.995 0.002 275);
+  --surface-hi: oklch(1 0 0);
+  --well: oklch(0.935 0.006 275);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 275);
+  --primary: oklch(0.52 0.19 292);
+  --primary-foreground: oklch(0.99 0.005 292);
+  --secondary: oklch(0.935 0.006 275);
+  --secondary-foreground: oklch(0.25 0.02 275);
+  --muted: oklch(0.935 0.006 275);
+  --muted-foreground: oklch(0.47 0.02 275);
+  --accent: oklch(0.93 0.03 292);
+  --accent-foreground: oklch(0.3 0.1 292);
+  --live: oklch(0.52 0.1 215);
+  --success: oklch(0.5 0.11 165);
+  --warning: oklch(0.56 0.13 70);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0.005 25);
+  --border: oklch(0.2 0.02 275 / 9%);
+  --input: oklch(0.2 0.02 275 / 14%);
+  --ring: oklch(0.52 0.19 292);
+  --chart-1: oklch(0.52 0.19 292);
+  --chart-2: oklch(0.55 0.11 215);
+  --chart-3: oklch(0.55 0.12 165);
+  --chart-4: oklch(0.62 0.14 70);
+  --chart-5: oklch(0.58 0.2 25);
+  --sidebar: oklch(0.995 0.002 275);
+  --sidebar-foreground: oklch(0.2 0.02 275);
+  --sidebar-primary: oklch(0.2 0.02 275);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.935 0.006 275);
+  --sidebar-accent-foreground: oklch(0.2 0.02 275);
+  --sidebar-border: oklch(0.2 0.02 275 / 8%);
+  --sidebar-ring: oklch(0.52 0.19 292);
+  --shadow-raised:
+    0 1px 1px oklch(0.2 0.02 275 / 4%), 0 18px 40px -22px oklch(0.2 0.03 275 / 28%),
+    inset 0 1px 0 oklch(1 0 0 / 90%);
+  --shadow-soft: 0 1px 2px oklch(0.2 0.02 275 / 8%), 0 6px 14px -8px oklch(0.2 0.03 275 / 22%);
+  --shadow-well: inset 0 1px 3px oklch(0.2 0.02 275 / 14%), inset 0 -1px 0 oklch(1 0 0 / 80%);
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 8px 22px -8px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+/* Dark theme (default): obsidian surfaces, violet light. */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.172 0.016 278);
+  --foreground: oklch(0.955 0.008 280);
+  --card: oklch(0.208 0.018 278);
+  --card-foreground: oklch(0.955 0.008 280);
+  --surface: oklch(0.208 0.018 278);
+  --surface-hi: oklch(0.242 0.02 278);
+  --well: oklch(0.15 0.014 278);
+  --popover: oklch(0.225 0.02 278);
+  --popover-foreground: oklch(0.955 0.008 280);
+  --primary: oklch(0.72 0.15 292);
+  --primary-foreground: oklch(0.16 0.03 292);
+  --secondary: oklch(0.26 0.02 278);
+  --secondary-foreground: oklch(0.955 0.008 280);
+  --muted: oklch(0.245 0.018 278);
+  --muted-foreground: oklch(0.7 0.022 280);
+  --accent: oklch(0.3 0.06 292);
+  --accent-foreground: oklch(0.9 0.06 292);
+  --live: oklch(0.82 0.1 208);
+  --success: oklch(0.82 0.11 165);
+  --warning: oklch(0.83 0.13 80);
+  --destructive: oklch(0.68 0.19 22);
+  --destructive-foreground: oklch(0.99 0.005 25);
+  --border: oklch(1 0 0 / 7%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.72 0.15 292);
+  --chart-1: oklch(0.72 0.15 292);
+  --chart-2: oklch(0.82 0.1 208);
+  --chart-3: oklch(0.82 0.11 165);
+  --chart-4: oklch(0.83 0.13 80);
+  --chart-5: oklch(0.68 0.19 22);
+  --sidebar: oklch(0.19 0.017 278);
+  --sidebar-foreground: oklch(0.955 0.008 280);
+  --sidebar-primary: oklch(0.72 0.15 292);
+  --sidebar-primary-foreground: oklch(0.16 0.03 292);
+  --sidebar-accent: oklch(0.26 0.02 278);
+  --sidebar-accent-foreground: oklch(0.955 0.008 280);
+  --sidebar-border: oklch(1 0 0 / 6%);
+  --sidebar-ring: oklch(0.72 0.15 292);
+  --shadow-raised:
+    14px 18px 36px -14px oklch(0 0 0 / 62%), -8px -8px 22px -10px oklch(1 0 0 / 5%),
+    inset 0 1px 0 oklch(1 0 0 / 7%);
+  --shadow-soft:
+    6px 8px 16px -6px oklch(0 0 0 / 60%), -4px -4px 10px -6px oklch(1 0 0 / 6%),
+    inset 0 1px 0 oklch(1 0 0 / 8%);
+  --shadow-well: inset 5px 6px 12px oklch(0 0 0 / 55%), inset -3px -3px 8px oklch(1 0 0 / 4%);
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent),
+    0 0 26px -4px color-mix(in oklab, var(--primary) 60%, transparent),
+    inset 0 1px 0 oklch(1 0 0 / 18%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* A raised panel: the main card surface. */
+@utility surface {
+  background: linear-gradient(150deg, var(--surface-hi), var(--surface) 55%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-raised);
+}
+
+/* A recessed area inside a panel: tracks, readouts, tables. */
+@utility well {
+  background: var(--well);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-well);
+}
+
+/* Tactile control: slightly raised, lifts on hover, sinks on press. */
+@utility tactile {
+  background: linear-gradient(150deg, var(--surface-hi), var(--surface));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-well);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    box-shadow: none;
+  }
+}
+
+/* Violet illumination: reserved for the active control, live state and selected nav. */
+@utility lit {
+  background: linear-gradient(150deg, color-mix(in oklab, var(--primary) 88%, white), var(--primary));
+  color: var(--primary-foreground);
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+}
+
+@keyframes eco-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes eco-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+@keyframes eco-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@utility eco-spin {
+  animation: eco-spin var(--spin, 2.4s) linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@utility eco-flow {
+  stroke-dasharray: 6 18;
+  animation: eco-flow 1.6s linear infinite;
+}
+@utility eco-pulse {
+  animation: eco-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-spin,
+  .eco-flow,
+  .eco-pulse {
+    animation: none;
+  }
+}

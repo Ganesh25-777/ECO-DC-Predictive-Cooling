@@ -1,0 +1,26 @@
+ECO-DC V11 — PACKAGING VERIFICATION
+====================================
+
+Verified in this packaging session:
+- Python automated test suite: 98 passed, 0 failed.
+- V10 application/core processing modules compared byte-for-byte with the provided
+  ECO_DC_FINAL_RELEASE_V10(2).zip: identical.
+- All nine XGBoost JSON model files compared byte-for-byte: identical.
+- ESP32 Protocol V7 firmware compared byte-for-byte: identical.
+- All seven original V10 Python test files compared byte-for-byte: identical.
+- Every API/WebSocket route referenced by the React frontend has a corresponding route
+  in backend/main.py.
+- The project contains Windows setup and launch scripts and a retained Streamlit fallback.
+
+Not physically verified here:
+- Windows .bat execution on the user's PC.
+- Physical ESP32 COM-port handshake.
+- Live fan, tachometer, DS18B20 and heater operation.
+- Hardware fault response on the connected prototype.
+
+Frontend build verification:
+- The supplied docs/TEST_REPORT.md records a successful frontend test, typecheck and
+  production build in the build environment used to prepare the Lovable integration.
+- During this packaging session, npm ci did not complete in the available runtime, so
+  a fresh React build could not be independently repeated. Run setup_windows.bat on
+  the target Windows PC; it performs npm ci, npm run build and the Python tests.

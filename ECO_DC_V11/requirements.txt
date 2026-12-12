@@ -1,0 +1,18 @@
+# ECO-DC core engine (unchanged from V10)
+pandas>=2.2,<4
+numpy>=1.26,<3
+xgboost>=2.1,<4
+pyserial>=3.5,<4
+
+# Local web backend
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9,<1
+
+# Original Streamlit dashboard (kept as a fallback: run_dashboard.bat)
+streamlit>=1.41,<2
+plotly>=5.24,<7
+
+# Tests
+pytest>=8,<10
+httpx>=0.27,<1

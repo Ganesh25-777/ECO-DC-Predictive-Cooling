@@ -1,0 +1,61 @@
+ECO-DC V11 — READ THIS FIRST
+==============================
+
+THIS RELEASE CONNECTS THE LOVABLE MULTI-PAGE UI TO THE EXISTING V10 PYTHON / ML / ESP32 ENGINE.
+
+WINDOWS QUICK START
+-------------------
+1. Extract the complete ZIP to a normal writable folder, for example:
+   C:\ECO-DC
+
+2. Install:
+   - Python 3.12 (64-bit; 3.11–3.13 supported by the setup script)
+   - Node.js 22 LTS (Node 20.19+ required)
+   Internet access is needed once to download Python and frontend packages.
+
+3. Double-click setup_windows.bat.
+   It creates a fresh .venv, installs requirements, installs frontend dependencies,
+   builds the React UI, and runs the Python test suite. Do not proceed if setup reports
+   an error.
+
+4. Double-click run_ecodc.bat.
+   Open http://127.0.0.1:8000 if it does not open automatically.
+   Keep the black terminal window open. Press Ctrl+C in that window to stop ECO-DC.
+
+5. For hardware:
+   - Upload firmware/esp32/ECO_DC_ESP32.ino to the ESP32.
+   - Close Arduino Serial Monitor / Serial Plotter.
+   - Connect the ESP32 by USB.
+   - In ECO-DC, refresh/select the detected COM port and connect.
+   - Wait for the Protocol V7 hello, sequence synchronization and fresh sensor telemetry.
+   - Upload a CSV containing all seven required GPU features; validate and prepare it.
+   - Start replay. Only arm the hardware after checking the actual sensor, fan, wiring,
+     fuse, independent thermal cutoff, heatsink mounting and power supply.
+
+IMPORTANT
+---------
+- The React interface runs locally and communicates with the local FastAPI backend.
+- The browser never accesses the ESP32 COM port directly.
+- The original Streamlit dashboard is retained as a fallback: run_dashboard.bat.
+- Do not run Streamlit and the new ECO-DC application at the same time; both use the
+  same ESP32 serial port.
+- No ESP32, fan, heater or sensor was physically connected during software verification.
+- GPU temperature comes from the uploaded GPU telemetry. DS18B20 measures the separate
+  physical heater/heatsink test rig; it is not a GPU temperature sensor.
+- The small resistive heater is a thermal-load emulator, not a GPU.
+- The supplied PWM / energy proxy analysis does not prove actual kWh savings.
+- Never energize the heater until the fuse, independent normally-closed thermal cutoff,
+  emergency disconnect, MOSFET wiring, fan wiring and heatsink mounting are verified.
+
+TECHNICAL VERIFICATION
+----------------------
+The 98 Python tests passed in the packaging environment.
+The V10 core files, nine supplied XGBoost models, firmware and original V10 tests were
+checked against the supplied V10 archive and are byte-for-byte unchanged.
+The frontend source and API endpoints were checked for matching backend routes.
+
+The React dependency install/build could not be independently repeated in this
+packaging environment because npm package installation did not complete. The supplied
+package-lock.json and setup_windows.bat perform a clean npm install and production build
+on the target Windows PC. See docs/TEST_REPORT.md for the included build's recorded
+frontend test/build report and docs/EXISTING_SYSTEM_AND_API.md for the API map.
